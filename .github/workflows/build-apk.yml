@@ -16,6 +16,26 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.5'
+      - name: Write valid AndroidManifest.xml
+        working-directory: android-app/app/src/main
+        run: |
+          printf '%s\n' \
+            '<?xml version="1.0" encoding="utf-8"?>' \
+            '<manifest xmlns:android="http://android.com">' \
+            '    <uses-permission android:name="android.permission.INTERNET" />' \
+            '    <uses-permission android:name="android.permission.RECORD_AUDIO" />' \
+            '    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />' \
+            '    <uses-permission android:name="android.permission.CAMERA" />' \
+            '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />' \
+            '    <application android:label="BROSCORD" android:icon="@mipmap/ic_launcher" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.NoTitleBar">' \
+            '        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">' \
+            '            <intent-filter>' \
+            '                <action android:name="android.intent.action.MAIN" />' \
+            '                <category android:name="android.intent.category.LAUNCHER" />' \
+            '            </intent-filter>' \
+            '        </activity>' \
+            '    </application>' \
+            '</manifest>' > AndroidManifest.xml
       - name: Build Debug APK
         working-directory: android-app
         run: gradle assembleDebug
