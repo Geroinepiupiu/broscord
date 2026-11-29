@@ -1,4 +1,4 @@
-const CACHE_NAME = 'broscord-v5-0';
+const CACHE_NAME = 'broscord-v7-0';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
