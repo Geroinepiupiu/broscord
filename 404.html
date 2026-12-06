@@ -6,11 +6,22 @@
     <link rel="manifest" href="/broscord/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>broscord</title>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          for (var r of regs) r.unregister();
+        });
+      }
+      if ('caches' in window) {
+        caches.keys().then(function(names) {
+          for (var n of names) caches.delete(n);
+        });
+      }
+    </script>
     <script type="module" crossorigin src="/broscord/index-B85UBX9k.js"></script>
-    <link rel="stylesheet" crossorigin href="/broscord/index-DG2uldSb.css">
+    <link rel="stylesheet" crossorigin href="/broscord/index-DG2uldSb.css?v=2">
   </head>
   <body>
     <div id="root"></div>
-    <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/broscord/sw.js');</script>
   </body>
 </html>
